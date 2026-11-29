@@ -60,3 +60,7 @@ Depois, abra o endereço exibido no terminal (normalmente `http://localhost:5173
 | Yuri Quirino | RM568512 | Tela Consultas: página `Consultas.jsx`, componentes `CardTrecho`, `PlacaKm` e `FiltroStatus`, e os dados fixos de `src/data/trechos.js` |
 | Rafael Tavares | RM567357 | Tela Interações: página `Interacoes.jsx`, componentes `CardInteracao` e `StatusBadge`, e o histórico simulado de `src/data/interacoes.js` |
 | Gabriel Muniz | RM568237 | Tela Início: página `Inicio.jsx` com a apresentação do problema, componente `VozExemplo` e as funções de formatação de `src/utils/formatters.js` |
+
+## Vídeo da Sprint 2
+
+Fluxo completo da plataforma: [Assistir no YouTube](https://youtu.be/_ow6TJh2HIE)

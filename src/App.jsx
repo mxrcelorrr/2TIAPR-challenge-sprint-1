@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import Nav from './components/Nav.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Consultas from './pages/Consultas.jsx'
 import Interacoes from './pages/Interacoes.jsx'
+import { carregarDados, gerarId, salvarDados } from './utils/armazenamento.js'
+import { criarDadosExemplo } from './data/exemplo.js'
 
 const ITENS_MENU = [
   { id: 'inicio', rotulo: 'Início' },
@@ -12,8 +14,65 @@ const ITENS_MENU = [
 ]
 
 function App() {
-  // Navegação simples com useState (sem React Router nesta sprint)
+  // Navegação simples com useState (sem React Router)
   const [telaAtual, setTelaAtual] = useState('inicio')
+
+  // Estado da plataforma: lido do localStorage uma única vez, ao abrir
+  const [dadosSalvos] = useState(carregarDados)
+  const [trechos, setTrechos] = useState(dadosSalvos.trechos)
+  const [trechoAtualId, setTrechoAtualId] = useState(dadosSalvos.trechoAtualId)
+  const [ocorrencias, setOcorrencias] = useState(dadosSalvos.ocorrencias)
+
+  // A cada mudança, grava o objeto inteiro de novo (F5 não apaga nada)
+  useEffect(() => {
+    salvarDados({ trechos, trechoAtualId, ocorrencias })
+  }, [trechos, trechoAtualId, ocorrencias])
+
+  function adicionarTrecho({ rodovia, kmInicial, kmFinal }) {
+    const novo = {
+      id: gerarId('trecho'),
+      rodovia,
+      kmInicial,
+      kmFinal,
+      criadoEm: new Date().toISOString(),
+    }
+    setTrechos((atuais) => [...atuais, novo])
+    setTrechoAtualId(novo.id) // o trecho recém-cadastrado já vira o atual
+  }
+
+  function selecionarTrecho(id) {
+    setTrechoAtualId(id)
+  }
+
+  // Toda ocorrência é carimbada com o trecho atual, a data/hora e começa "aberta"
+  function registrarOcorrencia({ tipo, descricao, gravidade }) {
+    if (!trechoAtualId) return
+    const nova = {
+      id: gerarId('oc'),
+      trechoId: trechoAtualId,
+      tipo,
+      descricao,
+      gravidade,
+      status: 'aberta',
+      dataHora: new Date().toISOString(),
+    }
+    setOcorrencias((atuais) => [nova, ...atuais])
+  }
+
+  function atualizarStatus(ocorrenciaId, status) {
+    setOcorrencias((atuais) =>
+      atuais.map((o) =>
+        o.id === ocorrenciaId ? { ...o, status, atualizadoEm: new Date().toISOString() } : o
+      )
+    )
+  }
+
+  function carregarExemplo() {
+    const exemplo = criarDadosExemplo()
+    setTrechos(exemplo.trechos)
+    setOcorrencias(exemplo.ocorrencias)
+    setTrechoAtualId(exemplo.trechos[0].id)
+  }
 
   function renderizarTela() {
     switch (telaAtual) {
