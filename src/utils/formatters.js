@@ -39,16 +39,6 @@ export function agruparPorDia(itens, campoData = 'data') {
   return grupos
 }
 
-const STATUS_LABELS = {
-  normal: 'Normal',
-  atencao: 'Atenção',
-  critico: 'Crítico',
-}
-
-export function rotuloStatus(status) {
-  return STATUS_LABELS[status] ?? status
-}
-
 const TIPO_LABELS = {
   registro: 'Registro',
   consulta: 'Consulta',

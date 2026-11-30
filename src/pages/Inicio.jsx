@@ -34,8 +34,8 @@ function Inicio({ onIrPara }) {
             trechos e acompanhe tudo o que foi registrado pelo agente de voz.
           </p>
           <div className="atalhos">
-            <button type="button" className="botao" onClick={() => onIrPara('consultas')}>
-              Consultar trechos
+            <button type="button" className="botao" onClick={() => onIrPara('trechos')}>
+              Ver trechos
             </button>
             <button
               type="button"

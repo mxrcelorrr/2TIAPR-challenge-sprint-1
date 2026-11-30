@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import Nav from './components/Nav.jsx'
 import Inicio from './pages/Inicio.jsx'
-import Consultas from './pages/Consultas.jsx'
+import Trechos from './pages/Trechos.jsx'
 import Interacoes from './pages/Interacoes.jsx'
 import { carregarDados, gerarId, salvarDados } from './utils/armazenamento.js'
 import { criarDadosExemplo } from './data/exemplo.js'
 
 const ITENS_MENU = [
   { id: 'inicio', rotulo: 'Início' },
-  { id: 'consultas', rotulo: 'Consultas' },
+  { id: 'trechos', rotulo: 'Trechos' },
   { id: 'interacoes', rotulo: 'Interações' },
 ]
 
@@ -76,8 +76,17 @@ function App() {
 
   function renderizarTela() {
     switch (telaAtual) {
-      case 'consultas':
-        return <Consultas />
+      case 'trechos':
+        return (
+          <Trechos
+            trechos={trechos}
+            trechoAtualId={trechoAtualId}
+            ocorrencias={ocorrencias}
+            onAdicionar={adicionarTrecho}
+            onSelecionar={selecionarTrecho}
+            onCarregarExemplo={carregarExemplo}
+          />
+        )
       case 'interacoes':
         return <Interacoes />
       default:
