@@ -107,7 +107,7 @@ function App() {
       case 'interacoes':
         return <Interacoes />
       default:
-        return <Inicio onIrPara={setTelaAtual} />
+        return <Inicio trechos={trechos} ocorrencias={ocorrencias} onIrPara={setTelaAtual} />
     }
   }
 
