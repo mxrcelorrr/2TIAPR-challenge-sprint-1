@@ -3,6 +3,7 @@ import Header from './components/Header.jsx'
 import Nav from './components/Nav.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Trechos from './pages/Trechos.jsx'
+import Ocorrencias from './pages/Ocorrencias.jsx'
 import Interacoes from './pages/Interacoes.jsx'
 import { carregarDados, gerarId, salvarDados } from './utils/armazenamento.js'
 import { criarDadosExemplo } from './data/exemplo.js'
@@ -10,6 +11,7 @@ import { criarDadosExemplo } from './data/exemplo.js'
 const ITENS_MENU = [
   { id: 'inicio', rotulo: 'Início' },
   { id: 'trechos', rotulo: 'Trechos' },
+  { id: 'ocorrencias', rotulo: 'Ocorrências' },
   { id: 'interacoes', rotulo: 'Interações' },
 ]
 
@@ -74,6 +76,10 @@ function App() {
     setTrechoAtualId(exemplo.trechos[0].id)
   }
 
+  // Isolamento: cada tela só recebe as ocorrências do trecho selecionado
+  const trechoAtual = trechos.find((t) => t.id === trechoAtualId) ?? null
+  const ocorrenciasDoTrecho = ocorrencias.filter((o) => o.trechoId === trechoAtualId)
+
   function renderizarTela() {
     switch (telaAtual) {
       case 'trechos':
@@ -85,6 +91,17 @@ function App() {
             onAdicionar={adicionarTrecho}
             onSelecionar={selecionarTrecho}
             onCarregarExemplo={carregarExemplo}
+          />
+        )
+      case 'ocorrencias':
+        return (
+          <Ocorrencias
+            key={trechoAtualId} // trocar de trecho zera os filtros
+            trecho={trechoAtual}
+            ocorrencias={ocorrenciasDoTrecho}
+            onRegistrar={registrarOcorrencia}
+            onAtualizarStatus={atualizarStatus}
+            onIrPara={setTelaAtual}
           />
         )
       case 'interacoes':
